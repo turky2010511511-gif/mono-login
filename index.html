@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff"><title>مساحة الدخول</title>
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <section class="consent-backdrop" id="consent-gate" role="dialog" aria-modal="true" aria-labelledby="consent-title" lang="en" dir="ltr">
+    <div class="consent-card">
+      <div class="mark" aria-hidden="true">M<span>.</span></div>
+      <p class="eyebrow">BEFORE YOU CONTINUE</p>
+      <h1 id="consent-title">Data Collection Notice</h1>
+      <p class="consent-copy">If you select “I Agree,” you acknowledge that your username, account creation time, and login times will be stored on this website and may be viewed by the site administrator.</p>
+      <p class="consent-copy">Your password is used to authenticate your account and is stored as a secure one-way hash. It is never displayed to the administrator or sent to them. Do not use a password that you use on other services.</p>
+      <label class="consent-check"><input id="consent-checkbox" type="checkbox"> I have read this notice and agree to the collection and use of the information described above.</label>
+      <div class="consent-actions">
+        <button class="submit" id="consent-accept" type="button" disabled>I Agree and Continue</button>
+        <button class="consent-decline" id="consent-decline" type="button">I Do Not Agree</button>
+      </div>
+      <p class="message" id="consent-message" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <main class="shell" id="app-shell" aria-hidden="true">
+    <section class="panel" aria-labelledby="heading">
+      <div class="mark" aria-hidden="true">M<span>.</span></div>
+      <p class="eyebrow">مساحتك الخاصة</p>
+      <h1 id="heading">مرحباً بعودتك</h1>
+      <p class="sub">سجّل الدخول إلى حسابك أو أنشئ حساباً جديداً.</p>
+      <div class="tabs" role="tablist" aria-label="نوع العملية">
+        <button class="tab active" id="login-tab" type="button" role="tab" aria-selected="true">تسجيل الدخول</button>
+        <button class="tab" id="register-tab" type="button" role="tab" aria-selected="false">إنشاء حساب</button>
+      </div>
+      <form id="auth-form">
+        <label for="username">اسم المستخدم</label>
+        <input id="username" name="username" autocomplete="username" minlength="3" maxlength="32" placeholder="مثال: user_123" required>
+        <label for="password">كلمة المرور</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" placeholder="10 أحرف على الأقل" required>
+        <button class="submit" id="submit" type="submit">دخول إلى حسابي <span aria-hidden="true">←</span></button>
+        <p class="message" id="message" role="status" aria-live="polite"></p>
+      </form>
+      <div class="divider"><span>أو</span></div>
+      <button class="admin-link" id="show-admin" type="button">دخول لوحة الإدارة</button>
+      <form id="admin-form" class="admin-form hidden">
+        <label for="admin-password">كلمة مرور المدير</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required>
+        <button class="submit" type="submit">فتح لوحة الإدارة</button>
+        <p class="message" id="admin-message" role="status"></p>
+      </form>
+      <section id="dashboard" class="dashboard hidden" aria-live="polite">
+        <div class="dashboard-head"><h2>الحسابات المسجلة</h2><button id="logout" class="small-button" type="button">خروج</button></div>
+        <div id="users-list"></div>
+      </section>
+      <p class="footnote">تُعرض للمدير أسماء المستخدمين وأوقات الحساب والدخول فقط. لا نعرض كلمات المرور.</p>
+    </section>
+    <footer>MONO <span>—</span> مساحة آمنة وبسيطة</footer>
+  </main>
+</body>
+</html>
